@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Teste de áudio | App Treino</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header>
+    <h1>Teste de áudio</h1>
+    <p>Deixe o YouTube Music ou o app Música tocando e use os botões abaixo. Anote no fim o que aconteceu.</p>
+  </header>
+
+  <main>
+    <section class="cartao">
+      <h2>1. Ajustes</h2>
+      <label class="linha">
+        Volume do bipe
+        <input id="volume" type="range" min="0.1" max="1" step="0.05" value="1">
+      </label>
+      <output id="volume-valor" class="pequeno">100%</output>
+      <label class="linha">
+        Tom do bipe
+        <select id="tom">
+          <option value="1000">1.000 Hz (médio)</option>
+          <option value="1500" selected>1.500 Hz (agudo)</option>
+          <option value="2000">2.000 Hz (bem agudo)</option>
+        </select>
+      </label>
+      <label class="linha">
+        Forma da onda
+        <select id="onda">
+          <option value="square" selected>Quadrada (mais áspera, corta mais)</option>
+          <option value="sine">Senoidal (mais suave)</option>
+          <option value="sawtooth">Dente de serra</option>
+        </select>
+      </label>
+      <label class="linha">
+        Jeito de tocar o som
+        <select id="metodo">
+          <option value="webaudio" selected>Web Audio (gerado na hora)</option>
+          <option value="elemento">Arquivo de áudio (elemento &lt;audio&gt;)</option>
+        </select>
+      </label>
+      <label class="linha">
+        Voz
+        <select id="voz"></select>
+      </label>
+    </section>
+
+    <section class="cartao">
+      <h2>2. Sons avulsos</h2>
+      <div class="botoes">
+        <button type="button" data-acao="bipe">Bipe</button>
+        <button type="button" data-acao="contagem">Contagem 3, 2, 1</button>
+        <button type="button" data-acao="voz">Voz: "Próximo: prancha"</button>
+        <button type="button" data-acao="vibrar">Vibrar</button>
+        <button type="button" data-acao="tudo">Tudo junto</button>
+      </div>
+    </section>
+
+    <section class="cartao">
+      <h2>3. Treino simulado</h2>
+      <p>Alterna 20 s de esforço e 10 s de descanso, com contagem, voz e vibração, até você parar. Deixe rodar uns 10 minutos com a música tocando.</p>
+      <div id="painel" class="painel">
+        <div id="fase">Parado</div>
+        <div id="relogio">00</div>
+        <div id="proximo"></div>
+        <div id="decorrido">Tempo total: 0:00 · Ciclos: 0</div>
+      </div>
+      <div class="botoes">
+        <button type="button" id="iniciar" class="principal">Iniciar</button>
+        <button type="button" id="parar" disabled>Parar</button>
+      </div>
+      <p id="tela-status" class="pequeno"></p>
+    </section>
+
+    <section class="cartao">
+      <h2>4. Resultado</h2>
+      <p>Marque o que aconteceu e toque em Copiar para me mandar.</p>
+      <fieldset id="resultado">
+        <legend class="pequeno">O que aconteceu</legend>
+        <label><input type="checkbox" value="A música continuou tocando junto com o bipe (Web Audio)"> A música continuou tocando junto com o bipe (Web Audio)</label>
+        <label><input type="checkbox" value="A música continuou tocando junto com o bipe (arquivo de áudio)"> A música continuou tocando junto com o bipe (arquivo de áudio)</label>
+        <label><input type="checkbox" value="O bipe pausou a música"> O bipe pausou a música</label>
+        <label><input type="checkbox" value="A voz abaixou a música enquanto falava"> A voz abaixou a música enquanto falava</label>
+        <label><input type="checkbox" value="A voz pausou a música"> A voz pausou a música</label>
+        <label><input type="checkbox" value="Ouvi bem o bipe por cima da música"> Ouvi bem o bipe por cima da música</label>
+        <label><input type="checkbox" value="A vibração funcionou"> A vibração funcionou</label>
+        <label><input type="checkbox" value="A tela ficou ligada no treino simulado"> A tela ficou ligada no treino simulado</label>
+        <label><input type="checkbox" value="O treino simulado rodou 10 minutos sem travar"> O treino simulado rodou 10 minutos sem travar</label>
+      </fieldset>
+      <label class="bloco">
+        Observações
+        <textarea id="observacoes" rows="3" placeholder="Ex.: o tom de 2.000 Hz foi o que mais se ouviu"></textarea>
+      </label>
+      <button type="button" id="copiar" class="principal">Copiar resultado</button>
+      <p id="copiado" class="pequeno"></p>
+    </section>
+  </main>
+
+  <script src="teste.js"></script>
+</body>
+</html>

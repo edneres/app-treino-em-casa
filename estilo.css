@@ -1,0 +1,84 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #111827;
+  color: #f9fafb;
+  line-height: 1.4;
+}
+
+header, main { max-width: 560px; margin: 0 auto; padding: 16px; }
+header h1 { margin: 8px 0 4px; font-size: 1.5rem; }
+header p { margin: 0; color: #d1d5db; }
+
+.cartao {
+  background: #1f2937;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.cartao h2 { margin: 0 0 12px; font-size: 1.1rem; }
+.cartao p { color: #d1d5db; margin: 0 0 12px; }
+
+.linha {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+}
+.linha output { color: #9ca3af; font-size: 0.85rem; }
+
+select, textarea, input[type="range"] {
+  width: 100%;
+  font-size: 1rem;
+}
+select, textarea {
+  background: #111827;
+  color: #f9fafb;
+  border: 1px solid #374151;
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.botoes { display: flex; flex-wrap: wrap; gap: 8px; }
+
+button {
+  flex: 1 1 140px;
+  min-height: 52px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  background: #374151;
+  color: #f9fafb;
+  cursor: pointer;
+}
+button:active { transform: scale(0.98); }
+button:disabled { opacity: 0.4; }
+button.principal { background: #16a34a; }
+
+.painel {
+  text-align: center;
+  padding: 16px;
+  border-radius: 12px;
+  background: #111827;
+  margin-bottom: 12px;
+  transition: background 0.2s;
+}
+.painel.esforco { background: #b91c1c; }
+.painel.descanso { background: #1d4ed8; }
+.painel.alerta { background: #facc15; color: #111827; }
+
+#fase { font-size: 1.3rem; font-weight: 700; }
+#relogio { font-size: 4.5rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+#proximo { min-height: 1.4em; font-size: 1.05rem; }
+#decorrido { font-size: 0.85rem; opacity: 0.8; margin-top: 8px; }
+
+fieldset { border: none; padding: 0; margin: 0 0 12px; }
+fieldset label { display: flex; gap: 8px; align-items: flex-start; padding: 6px 0; }
+fieldset input { width: 22px; height: 22px; flex: none; }
+
+.bloco { display: block; margin-bottom: 12px; }
+.pequeno { font-size: 0.85rem; color: #9ca3af; }

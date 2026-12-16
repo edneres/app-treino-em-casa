@@ -10,11 +10,36 @@ Em desenvolvimento, passo a passo.
 
 | Fase | Entrega | Situação |
 | --- | --- | --- |
-| 0 | Teste de áudio: bipes, voz e vibração tocando junto com a música | A fazer |
+| 0 | Teste de áudio: bipes, voz e vibração tocando junto com a música | Em teste |
 | 1 | MVP: ficha embutida, treino do dia, timers, séries, calendário, offline, instalável | A fazer |
 | 2 | Demonstrações dos exercícios e progressão com confirmação | A fazer |
 | 3 | Login por e-mail, histórico na nuvem e editor de fichas | A fazer |
 | 4 | Versão Android (opcional) | A decidir |
+
+## Estrutura
+
+```
+app-treino-em-casa/
+├── README.md
+├── LICENSE
+└── teste-audio/        Fase 0: página de teste de som, voz, vibração e tela ligada
+    ├── index.html
+    ├── estilo.css
+    └── teste.js
+```
+
+## Teste de áudio (fase 0)
+
+Página em `teste-audio/` para conferir, no celular, se os avisos do app tocam junto com a música sem pausá-la. Ela testa:
+
+- Bipe gerado na hora (Web Audio) e bipe em arquivo de áudio, com volume, tom e forma de onda ajustáveis
+- Contagem 3, 2, 1 com bipe final mais longo
+- Voz em português anunciando o próximo exercício
+- Vibração
+- Tela sempre ligada durante o treino (Wake Lock)
+- Treino simulado de 20 s de esforço e 10 s de descanso, rodando até parar
+
+No fim, a página monta um resumo do resultado para copiar.
 
 ## Tecnologia
 
